@@ -1,0 +1,913 @@
+.dashboard {
+  padding: 12px 32px 32px 32px;
+  min-height: 100%;
+  background: transparent;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  letter-spacing: -0.5px;
+  display: inline-block;
+  background: linear-gradient(135deg, #3b82f6 0%, #a1c4fd 50%, #fafafa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.subTitle {
+  font-size: 14px;
+  color: #868e96;
+  margin: 0;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.statCard {
+  background: #121212;
+  border-radius: 20px;
+  padding: 16px 20px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-top: 2px solid rgba(59, 130, 246, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  overflow: visible !important;
+  z-index: 1;
+}
+
+.statCard:hover {
+  transform: translateY(-8px);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 15px 35px -10px rgba(59, 130, 246, 0.4),
+              inset 0 0 15px rgba(59, 130, 246, 0.05);
+}
+
+.statCardCyan {
+  border-color: rgba(6, 182, 212, 0.2);
+  border-top-color: rgba(6, 182, 212, 0.4);
+}
+.statCardCyan:hover {
+  border-color: rgba(6, 182, 212, 0.7);
+  box-shadow: 0 15px 35px -10px rgba(6, 182, 212, 0.4);
+}
+
+.statCardPurple {
+  border-color: rgba(168, 85, 247, 0.2);
+  border-top-color: rgba(168, 85, 247, 0.4);
+}
+.statCardPurple:hover {
+  border-color: rgba(168, 85, 247, 0.7);
+  box-shadow: 0 15px 35px -10px rgba(168, 85, 247, 0.4);
+}
+
+.statCardGreen {
+  border-color: rgba(16, 185, 129, 0.2);
+  border-top-color: rgba(16, 185, 129, 0.4);
+}
+.statCardGreen:hover {
+  border-color: rgba(16, 185, 129, 0.7);
+  box-shadow: 0 15px 35px -10px rgba(16, 185, 129, 0.4);
+}
+
+.statCardYellow {
+  border-color: rgba(245, 158, 11, 0.2);
+  border-top-color: rgba(245, 158, 11, 0.4);
+}
+.statCardYellow:hover {
+  border-color: rgba(245, 158, 11, 0.7);
+  box-shadow: 0 15px 35px -10px rgba(245, 158, 11, 0.4);
+}
+
+.negativeText {
+  color: #ef4444 !important;
+}
+
+.statCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.iconWrapper {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.engValue {
+  color: #3b82f6;
+  font-family: 'monospace';
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.statLabel {
+  color: #999;
+  font-size: 14px;
+  margin: 8px 0 4px 0;
+}
+
+.valueContainer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.unit {
+  color: #3b82f6;
+  font-size: 16px;
+}
+
+.ratioCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 12px 16px;
+  min-height: auto;
+  overflow: visible !important;
+}
+
+.specialLabel {
+  color: #999;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.chartContainer {
+  width: 100%;
+  height: 80px;
+  margin-top: -15px;
+  overflow: visible !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.drawingLine {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: lineGrow 0.5s ease-out forwards;
+}
+
+@keyframes lineGrow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fadeInText {
+  opacity: 0;
+  animation: textAppear 0.4s ease-out 0.3s forwards;
+}
+
+@keyframes textAppear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chartContainer {
+  width: 100%;
+  height: 85px;
+  margin-top: 6px;
+  overflow: visible !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chartContainer svg {
+  overflow: visible !important;
+}
+
+/* 大型操作区 */
+.actionSection {
+  margin-top: 24px;
+}
+
+/* AI 硅基员工管理信息卡片 */
+.aiAgentInfoCard {
+  background: linear-gradient(135deg, rgba(24, 24, 43, 0.9) 0%, rgba(18, 18, 27, 0.95) 100%);
+  border-radius: 16px;
+  padding: 20px 24px;
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  border-top: 1px solid rgba(251, 191, 36, 0.3);
+  margin-bottom: 20px;
+}
+
+.aiAgentInfoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.aiAgentInfoTitle {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.aiAgentInfoDate {
+  font-size: 13px;
+  color: #6B7280;
+}
+
+.aiAgentInfoContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.aiAgentInfoLeft,
+.aiAgentInfoRight {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.aiAgentInfoIcon {
+  display: flex;
+  align-items: center;
+}
+
+.aiAgentInfoText {
+  flex: 1;
+}
+
+.aiAgentInfoLabel {
+  font-size: 13px;
+  color: #9CA3AF;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.aiAgentInfoBtnOrange {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aiAgentInfoBtnOrange:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.aiAgentInfoBtnBlue {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aiAgentInfoBtnBlue:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* 合并后的信息卡片区 */
+.infoSection {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.infoRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.infoIcon {
+  display: flex;
+  align-items: center;
+}
+
+.infoText {
+  flex: 1;
+}
+
+.infoLabel {
+  font-size: 12px;
+  color: #9CA3AF;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.infoBtnOrange {
+  align-self: flex-start;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+  color: #000000;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.infoBtnOrange:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+}
+
+.infoBtnBlue {
+  align-self: flex-start;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.infoBtnBlue:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.rowContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* 宽卡片基础样式 */
+.wideCard {
+  background: #18181b;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.wideCardLeft {
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.wideCardRight {
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.wideCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.titleGroup h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.headerLink {
+  color: #6366f1;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wideCardRight .headerLink {
+  color: #10b981;
+}
+
+/* AI 硅基员工管理 - 员工列表 */
+.agentList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.agentItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 14px;
+  transition: all 0.2s ease;
+}
+
+.agentItem:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.agentIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agentIconText {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.agentInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.agentName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.agentDesc {
+  font-size: 12px;
+  color: #71717a;
+}
+
+.agentBuzType {
+  color: #71717a;
+}
+
+.statusSeparator {
+  color: #a1a1aa;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 2px;
+}
+
+.agentStatus {
+  color: #a1a1aa;
+}
+
+.agentLoad {
+  text-align: right;
+}
+
+.loadValue {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.loadLabel {
+  display: block;
+  font-size: 11px;
+  color: #71717a;
+  margin-top: 2px;
+}
+
+/* 空状态 */
+.emptyAgents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #71717a;
+}
+
+.emptyAgents p {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* 添加员工按钮 */
+.addAgentBtn {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #71717a;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.addAgentBtn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(99, 102, 241, 0.3);
+  color: #a5a6f6;
+}
+
+/* 业务线效能达成 */
+.efficiencyList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.emptyEfficiency {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  font-size: 14px;
+}
+
+.efficiencyItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.efficiencyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.efficiencyName {
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.efficiencyValue {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* 建议框 */
+.suggestionBox {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  background: rgba(99, 102, 241, 0.05);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 12px;
+  max-width: 600px;
+  width: 100%;
+  margin: 32px auto 0;
+}
+
+.suggestionText {
+  font-size: 13px;
+  color: #a1a1aa;
+  line-height: 1.5;
+}
+
+/* Modal Styles */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: #1a1a1a;
+  border-radius: 20px;
+  padding: 24px;
+  width: 100%;
+  max-width: 800px;
+  margin: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal h2 {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  color: #fff;
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formGroup label {
+  font-size: 12px;
+  color: #666;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.formGroup input {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.formGroup input::placeholder {
+  color: #444;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.formRow3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.cancelBtn, .confirmBtn {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.cancelBtn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #999;
+}
+
+.cancelBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.confirmBtn {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #fff;
+}
+
+.confirmBtn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-1px);
+}
+
+/* 全员清单弹窗 */
+.listModal {
+  max-width: 1200px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.listModalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.listModalHeader h2 {
+  margin: 0;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* 表格样式 */
+.tableContainer {
+  overflow-x: auto;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  flex: 1;
+  min-height: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table thead {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table td {
+  padding: 14px 16px;
+  color: #ccc;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.nameCell {
+  font-weight: 600;
+  color: #fff;
+}
+
+.emptyRow {
+  text-align: center;
+  padding: 40px !important;
+  color: #666;
+}
+
+/* 状态点 */
+.statusDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.statusDot.online {
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+.statusDot.offline {
+  background: #666;
+}
+
+/* 分页 */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.pageButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.pageBtn {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pageBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

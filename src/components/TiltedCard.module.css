@@ -1,0 +1,101 @@
+.tiltedCardFigure {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1200px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0; /* 确保没有默认外边距干扰 */
+    padding: 0;
+    transform-style: preserve-3d;
+}
+
+.tiltedCardMobileAlert {
+    position: absolute;
+    top: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .tiltedCardMobileAlert {
+        display: block;
+    }
+
+    .tiltedCardCaption {
+        display: none;
+    }
+}
+
+.tiltedCardInner {
+    transform-origin: center center !important;
+    /* 确保围绕中心旋转，而不是顶部 */
+    position: relative;
+    transform-style: preserve-3d;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    /* 强制字体平滑 */
+    transform: translateZ(0);
+    /* 开启硬件加速 */
+    will-change: auto;
+    transition: transform 0.1s ease-out;
+    /* 让切换更平滑 */
+}
+
+.tiltedCardInner:hover {
+    will-change: transform;
+  }
+
+.tiltedCardImg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    will-change: transform;
+    transform: translateZ(0);
+    background: #1a1a1a;
+    /* 兜底背景色，防止闪烁 */
+}
+
+.tiltedCardOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    will-change: transform;
+    transform: translateZ(20px);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+    /* 静态模式下的抗锯齿优化 */
+    -webkit-font-smoothing: subpixel-antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.tiltedCardCaption {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 4px;
+    background-color: #fff;
+    padding: 4px 10px;
+    font-size: 10px;
+    color: #2d2d2d;
+    opacity: 0;
+    z-index: 3;
+}
+
+.creditCardContent *,
+.financeCardContent * {
+    backface-visibility: hidden;
+    transform: translateZ(1px);
+    /* 极小的偏移量能触发更清晰的渲染路径 */
+}

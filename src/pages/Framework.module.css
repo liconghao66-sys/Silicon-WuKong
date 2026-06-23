@@ -1,0 +1,992 @@
+/* 容器基础设置 */
+.framework {
+  padding: 12px 32px 32px 32px;
+  min-height: 100%;
+  background: transparent;
+}
+
+/* 页面标题：保持你原本的漂亮渐变 */
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  letter-spacing: -0.5px;
+  display: inline-block;
+  background: linear-gradient(135deg, #3b82f6 0%, #a1c4fd 50%, #fafafa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.subTitle {
+  font-size: 14px;
+  color: #868e96;
+  margin: 0;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+/* 网格布局 */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 5px;
+}
+
+/* --- 核心卡片样式改动 --- */
+
+.statCard {
+  background: #121212;
+  /* 深色背景 */
+  border-radius: 24px;
+  padding: 24px;
+  /* 默认蓝色边框 */
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-top: 2px solid rgba(59, 130, 246, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 悬浮时的发光效果 */
+.statCard:hover {
+  transform: translateY(-5px);
+  border-color: rgba(59, 131, 246, 0.762);
+  /* 蓝色外发光 */
+  box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.3),
+    inset 0 0 15px rgba(59, 130, 246, 0.05);
+}
+
+/* 2. 流光线条样式 */
+.borderBeam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  /* 增加内缩 padding 确保线条在边框位置 */
+  padding: 2px;
+  /* 这里的 mask 技术确保光只在边框跳动 */
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  /* 初始不可见由 Motion 控制，但这里可以加个 transition 兜底 */
+  transition: opacity 0.3s ease;
+}
+
+/* 3. 线条内部的渐变色 */
+.borderBeamInner {
+  width: 100%;
+  height: 100%;
+  /* 初始颜色设为透明，后面用 motion 控制旋转的渐变 */
+  background: conic-gradient(from 0deg at 50% 50%,
+      transparent 0deg,
+      var(--beam-color) 60deg,
+      transparent 120deg);
+}
+
+/* 第一行：图标 + 标题 */
+.statLine1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #94a3b8;
+  /* 稍亮的灰蓝色 */
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.statLine1 :global(.iconify) {
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+/* 第二行：核心数据 (Agents/Tasks) */
+.statLine2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 第三行：描述信息 (与边框颜色同步) */
+.statLine3 {
+  font-size: 11px;
+  font-weight: 500;
+  color: #3b82f6;
+  /* 默认蓝色 */
+  opacity: 1.2;
+}
+
+/* --- 不同颜色的发光适配 --- */
+
+/* 绿色卡片 (今日处理量) */
+.statCardGreen {
+  border-color: rgba(19, 219, 152, 0.367);
+  border-top-color: rgba(19, 219, 152, 0.367);
+}
+
+.statCardGreen:hover {
+  border-color: rgba(16, 185, 106, 0.937);
+  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.3);
+}
+
+.statCardGreen .statLine3 {
+  color: #10b981;
+}
+
+/* 紫色卡片 (平均算力成本) */
+.statCardPurple {
+  border-color: rgba(168, 85, 247, 0.2);
+  border-top-color: rgba(168, 85, 247, 0.4);
+}
+
+.statCardPurple:hover {
+  border-color: rgba(169, 85, 247, 0.719);
+  box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.3);
+}
+
+.statCardPurple .statLine3 {
+  color: #a855f7;
+}
+
+/* 橙色卡片 (系统稳定性) */
+.statCardOrange {
+  border-color: rgba(249, 115, 22, 0.2);
+  border-top-color: rgba(249, 115, 22, 0.4);
+}
+
+.statCardOrange:hover {
+  border-color: rgba(249, 116, 22, 0.737);
+  box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.3);
+}
+
+.statCardOrange .statLine3 {
+  color: #f97316;
+}
+
+
+/* --- 业务线分类部分（保持你原本的样式，确保兼容） --- */
+
+.sectionTitle {
+  display: none;
+}
+
+/* 类别容器：增加间距 */
+.businessCategory {
+  margin-bottom: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 标题头部布局 */
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px !important;
+  width: 100%;
+  height: 30px !important;
+  line-height: 1;
+}
+
+/* 科技感横线 */
+.line {
+  height: 1px;
+  margin-bottom: 0px;
+  flex-grow: 1;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(59, 130, 246, 0.5) 50%,
+      /* 0.3 改为 0.5，更亮一些 */
+      transparent);
+}
+
+.categoryTitleCapsule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  padding: 2px 16px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.titleIcon {
+  color: #3b82f6;
+  /* 这里是你喜欢的 React/科技蓝 */
+  font-size: 18px;
+}
+
+/* 居中布局适配 */
+.categoryCenter .categoryHeader {
+  justify-content: center;
+}
+
+/* 靠右布局适配 */
+.categoryRight .categoryHeader {
+  justify-content: flex-end;
+}
+
+/* 靠右时，左侧线条长，右侧不需要线条（参考图效果） */
+.categoryRight .line {
+  flex-grow: 1;
+}
+
+.businessItems {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  overflow: visible;
+  /* 允许卡片浮动动画时不被裁切 */
+}
+
+/* 之前你提到的卡片太黑问题，这里再次强化文字亮度 */
+.businessItem {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+
+  /* --- 新增/修改属性 --- */
+  border-radius: 20px;
+  /* 统一为大圆角，呼应上方统计卡片 */
+  padding: 24px;
+  /* 增加内边距，自动撑起高度 */
+  min-height: 120px;
+  /* 设置最小高度，确保视觉统一 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.3s ease;
+  /* 顺滑的过渡动画 */
+  cursor: pointer;
+}
+
+/* 鼠标悬停特效：边框变蓝 + 外发光 */
+.businessItem:hover {
+  background: rgba(59, 130, 246, 0.08);
+  /* 淡淡的蓝色底色 */
+  border-color: rgba(59, 130, 246, 0.6);
+  /* 亮蓝色边框 */
+  transform: translateY(-4px);
+  /* 微微向上漂浮 */
+  box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.2);
+  /* 蓝色投影 */
+}
+
+/* 调整内部布局，让文字间距更舒服 */
+.businessItemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.businessName {
+  color: #ffffff !important;
+  font-weight: 600;
+  background: none;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.businessDescription {
+  color: #a1a1aa;
+  /* 提亮的灰文字 */
+  font-size: 13.5px;
+}
+
+.employeeCount {
+  font-size: 12px;
+  color: #60a5fa;
+  /* 亮蓝色 */
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* ══════════════════════════════════════════════════
+   对外业务 - Grid 型卡片容器（高 220px，对应田字格布局）
+══════════════════════════════════════════════════ */
+.externalGridWrapper {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  overflow: visible;
+}
+
+/* ══════════════════════════════════════════════════
+   对外业务 - List 型卡片容器（高 120px，对应纵向列表布局）
+══════════════════════════════════════════════════ */
+.externalListWrapper {
+  width: 100%;
+  height: 120px;
+  position: relative;
+  overflow: visible;
+}
+
+/* ══════════════════════════════════════════════════
+   对外业务 - Horizontal 型卡片容器（高 120px，对应满行横排布局）
+══════════════════════════════════════════════════ */
+.externalHorizontalWrapper {
+  width: 100%;
+  height: 120px;
+  position: relative;
+  overflow: visible;
+}
+
+/* ══════════════════════════════════════════════════
+   对内业务 - 卡片容器（高 120px，宽度由 cardFull/Half/Third/Quarter 动态决定）
+══════════════════════════════════════════════════ */
+.internalCardWrapper {
+  width: 100%;
+  height: 120px;
+  position: relative;
+  overflow: visible;
+}
+
+/* 注：原 .creditCardContent / .financeCardContent 共享规则已拆分至下方各独立类 */
+
+/* ── 动态业务线网格：固定两列，奇数末项可独占整行 ── */
+.dynamicGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 10px;    /* 行与行之间的间距（上下） */
+  column-gap: 30px; /* 列与列之间的间距（左右） */
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+/* 末尾孤儿项：横跨两列 */
+.fullWidth {
+  grid-column: 1 / span 2;
+}
+
+/* 独占整行时，内部智能体卡片变为一行 4 个 */
+.fullWidthLayout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* 修复标题位置 */
+.categoryCenter {
+  margin-top: 20px;
+}
+
+.bizColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.lineHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.lineTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3b82f6;
+  letter-spacing: 1px;
+}
+
+.moreArrow {
+  font-size: 12px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+/* ══════════════════════════════════════════════════
+   对外业务 - Grid 型卡片内容层
+   防止 3D 翻转闪烁；覆盖于 TiltedCard overlay 之上；内边距 20px（高卡片）
+══════════════════════════════════════════════════ */
+.externalGridCardContent {
+  backface-visibility: hidden;
+  transform: translateZ(50px);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ══════════════════════════════════════════════════
+   对外业务 - List 型卡片内容层
+   内边距 10px 14px（扁卡片），底部 footer 自动贴底
+══════════════════════════════════════════════════ */
+.externalListCardContent {
+  backface-visibility: hidden;
+  transform: translateZ(50px);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.externalListCardContent .cardFooter {
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+/* ══════════════════════════════════════════════════
+   对外业务 - Horizontal 型卡片内容层
+   与 List 型视觉相同，独立类便于单独定制
+══════════════════════════════════════════════════ */
+.externalHorizontalCardContent {
+  backface-visibility: hidden;
+  transform: translateZ(50px);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.externalHorizontalCardContent .cardFooter {
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+/* ══════════════════════════════════════════════════
+   对内业务 - 卡片内容层
+   与对外 List/Horizontal 型视觉相同，独立类便于单独定制
+══════════════════════════════════════════════════ */
+.internalCardContent {
+  backface-visibility: hidden;
+  transform: translateZ(50px);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.internalCardContent .cardFooter {
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+/* 信贷卡片网格 */
+.creditGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.surnameIcon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  /* 核心：增加透明度和模糊度 */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  
+  /* 核心：增强文字清晰度 */
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.3); 
+  
+  /* 增加一个非常细的亮边框，让卡片边缘更锐利 */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.statusTag {
+  position: absolute;
+  top: 12px;
+  /* 距离顶部距离 */
+  right: 12px;
+  /* 距离右侧距离 */
+  font-size: 10px;
+  padding: 2px 10px;
+  border-radius: 8px 20px 8px 20px;
+  /* 这种不规则圆角更有设计感 */
+  z-index: 10;
+  /* 确保在最上层 */
+  backdrop-filter: blur(4px);
+  /* 增加一点毛玻璃效果，呼应你之前的审美 */
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.statusGreen {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.statusOrange {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.statusGray {
+  background: rgba(156, 163, 175, 0.15);
+  color: #9ca3af;
+}
+
+.nameRow strong {
+  font-size: 14px;
+  color: #fff;
+  margin-right: 8px;
+}
+
+.nameRow small {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.cardBody p {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 12px;
+}
+
+.footerItem span {
+  display: block;
+  font-size: 10px;
+  color: #4b5563;
+  margin-bottom: 1px;
+}
+
+.footerItem strong {
+  font-size: 12px;
+  color: #e5e7eb;
+}
+
+.blueText {
+  color: #3b82f6 !important;
+}
+
+/* 金融 AI 列表布局 */
+.financeList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  /* 稍微缩小间距，配合变矮的卡片 */
+  width: 100%;
+  /* 确保列表本身撑满 */
+}
+
+/* .financeCardContent 已拆分为 .externalListCardContent / .externalHorizontalCardContent / .internalCardContent */
+
+/* 金融/内部卡片：顶部信息行（横向排列） */
+.financeMain {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  position: relative;
+}
+
+/* .financeCardContent .cardFooter 已分别内联至各独立内容类中 */
+
+.surnameCircle {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  /* 增加磨砂质感 */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  /* 增加一个非常细微的边框，让半透明边缘更清晰 */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* 移除原本的 background 和 color，由 inline style 决定 */
+}
+
+.financeRight {
+  flex: 1;
+}
+
+.financeRight p {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 3px;
+  /* 缩小间距 */
+  line-height: 1.3;
+  /* 紧凑行高 */
+}
+
+.statusTagSmall {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 9px;
+  padding: 1px 8px;
+  border-radius: 8px 20px 8px 20px;
+}
+
+/* 内部动态网格容器 */
+.internalDynamicGrid {
+  display: flex;
+  flex-wrap: wrap;
+  /* 允许换行 */
+  justify-content: center;
+  /* 居中对齐，这样最后一行如果只有1-2个也会居中，很好看 */
+  gap: 20px;
+  margin-top: 10px;
+}
+
+/* 基础宽度定义 */
+.cardThird {
+  /* 这里的 33% 减去 gap 宽度 */
+  width: calc(33.33% - 14px);
+  min-width: 300px;
+  /* 保证在小屏幕上不会太挤 */
+}
+
+.cardHalf {
+  width: calc(50% - 10px);
+}
+
+.cardQuarter {
+  width: calc(25% - 15px);
+  min-width: 200px;
+}
+
+/* 内部卡片特有的标签样式 */
+.employeeStatusTag {
+  position: absolute;
+  top: 8px;
+  /* 距离顶部距离 */
+  right: 8px;
+  /* 距离右侧距离 */
+  font-size: 8px;
+  padding: 2px 8px;
+  border-radius: 20px 8px 20px 8px;
+  /* 这种不规则圆角更有设计感 */
+  z-index: 10;
+  /* 确保在最上层 */
+  backdrop-filter: blur(4px);
+  /* 增加一点毛玻璃效果，呼应你之前的审美 */
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ── 内部卡片全宽（只有1个时使用）── */
+.cardFull {
+  width: 100%;
+}
+
+/* 业务类型、客户类型标签：通用的蓝色信息标签样式，参考 statusTag */
+.blueTag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  z-index: 1;
+  backdrop-filter: blur(4px);
+  font-weight: 500;
+  width: fit-content; 
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+/* 针对 Grid 类型：头像右侧垂直排列的容器 */
+.tagGroupVertical {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 12px;
+  align-items: flex-start;
+}
+
+/* 针对 List/Horizontal/Internal 类型：名字右侧水平排列的容器 */
+.tagGroupHorizontal {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* ══════════════════════════════════════════════════
+   翻页控件 (Pagination Controls)
+══════════════════════════════════════════════════ */
+.paginationControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 6px 0 2px;
+}
+
+/* 翻页按钮基础样式 */
+.pageBtn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #4b5563;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 28px;
+  text-align: center;
+  line-height: 1.6;
+  font-family: inherit;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #60a5fa;
+}
+
+/* 当前激活页 */
+.pageBtnActive {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: rgba(59, 130, 246, 0.55) !important;
+  color: #93c5fd !important;
+  font-weight: 600;
+}
+
+/* 禁用状态（首页的上一页 / 末页的下一页） */
+.pageBtnDisabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.pageBtnDisabled:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #4b5563 !important;
+}
+
+/* 省略号 */
+.pageEllipsis {
+  color: #374151;
+  font-size: 12px;
+  padding: 0 2px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  user-select: none;
+}
+
+/* ══════════════════════════════════════════════════
+   加载占位（数据尚未从 API 返回时显示）
+══════════════════════════════════════════════════ */
+.loadingPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  color: #4b5563;
+  font-size: 13px;
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+/* ══════════════════════════════════════════════════
+   搜索与筛选容器
+══════════════════════════════════════════════════ */
+.searchFilterBar {
+  display: flex;
+  gap: 12px;
+  margin: 10px 0 5px 0;
+  align-items: center;
+  width: 100%;
+}
+
+/* 搜索输入框：占据剩余空间，黑底白边，点击变亮 */
+.stealthInput {
+  flex: 1;
+  min-width: 200px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.3s ease;
+  opacity: 0.5;
+}
+
+.stealthInput:focus {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+.stealthInput:hover {
+  opacity: 0.85;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ══════════════════════════════════════════════════
+   自定义下拉组件样式
+══════════════════════════════════════════════════ */
+
+/* 自定义下拉框容器 */
+.customSelectWrapper {
+  position: relative;
+  width: 100px;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* 下拉框触发器（选中的显示区域） */
+.selectTrigger {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ccc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  opacity: 0.5;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.selectTrigger:hover {
+  opacity: 0.85;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 展开激活状态 */
+.selectTriggerActive {
+  opacity: 1 !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #fff !important;
+}
+
+/* 下拉箭头图标 */
+.selectArrow {
+  font-size: 10px;
+  opacity: 0.5;
+  margin-left: 6px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+/* 展开时箭头旋转 */
+.selectArrowOpen {
+  transform: rotate(180deg);
+}
+
+/* 展开后的下拉列表 */
+.selectMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #1a1a1a;
+  border: 1px solid #4a4a4a;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  animation: fadeInDown 0.18s ease-out;
+}
+
+/* 每一个选项 */
+.selectOption {
+  padding: 10px 14px;
+  color: #ccc;
+  font-size: 13px;
+  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+}
+
+.selectOption:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #fff;
+}
+
+/* 当前已选中的选项高亮 */
+.selectOptionSelected {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+/* 选项分隔线（除第一项外） */
+.selectOption + .selectOption {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* 下拉展开动画 */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 销售卡片容器，移除所有潜在的分割线 */
+.salesCardContent {
+  padding: 20px;
+  height: 100%;
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  border: none !important;
+}
+
+/* 确保内部的 financeMain 也没有底部边框 */
+.salesCardContent .financeMain {
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+  width: 100%;
+}

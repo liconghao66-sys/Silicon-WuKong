@@ -1,0 +1,88 @@
+.magicCard {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 24px;
+    overflow: hidden;
+    /* 必须，否则粒子和光晕会溢出 */
+    cursor: pointer;
+    transition:
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.4s ease,
+        background 0.3s ease;
+
+    /* 初始阴影：较弱 */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 聚光灯效果 */
+.magicCard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(var(--spotlight-radius, 300px) circle at var(--glow-x, 0) var(--glow-y, 0),
+            rgba(59, 130, 246, 0.35),
+            /* 亮度提高：从 0.15 调到 0.35 */
+            rgba(59, 130, 246, 0.1) 40%,
+            /* 增加一个中间过渡层 */
+            transparent 80%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.magicCard:hover::before {
+    opacity: 1;
+}
+
+/* 边框流光 */
+.magicCard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    /* 边框厚度 */
+    background: radial-gradient(var(--spotlight-radius, 300px) circle at var(--glow-x, 0) var(--glow-y, 0),
+            rgba(59, 130, 246, 0.8),
+            transparent 40%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.magicCard:hover::after {
+    opacity: 1;
+}
+
+.magicCard:hover {
+    transform: translateY(-10px);
+
+    /* 配合位移增加深色阴影和一点点蓝色发光，增强“离地”感 */
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.4),
+        0 10px 10px -5px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(59, 130, 246, 0.2);
+    /* 蓝色微光 */
+
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* 内部内容层级需提高 */
+.cardContent {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
